@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrera de Provincias Argentinas</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Matter.js y poly-decomp para soportar polígonos cóncavos reales -->
+  <script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-group">
+      <h1>Carrera de Provincias</h1>
+      <span id="race-status" class="badge">Listo</span>
+    </div>
+
+    <div class="controls">
+      <label class="control-item">
+        <span>Modo</span>
+        <select id="mode-select">
+          <option value="distance">El que llega más lejos</option>
+          <option value="finish">Meta fija (150 m)</option>
+        </select>
+      </label>
+
+      <label class="control-item checkbox-item" title="Por defecto corren con sus proporciones reales">
+        <input type="checkbox" id="normalize-toggle" />
+        <span>Normalizar tamaño</span>
+      </label>
+
+      <label class="control-item">
+        <span>Giro inicial: <strong id="spin-val">0.14</strong></span>
+        <input type="range" id="spin-slider" min="0" max="0.35" step="0.01" value="0.14" />
+      </label>
+
+      <label class="control-item">
+        <span>Pendiente inicial: <strong id="slope-val">20°</strong></span>
+        <input type="range" id="slope-slider" min="10" max="32" step="1" value="20" />
+      </label>
+
+      <button id="restart-btn" class="btn primary">Reiniciar carrera</button>
+      <button id="pause-btn" class="btn">Pausar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-wrapper">
+      <canvas id="race-canvas"></canvas>
+      <div class="hud-overlay">
+        <span id="camera-label">Cámara: Líder</span>
+        <button id="follow-leader-btn" class="btn small hidden">Seguir al líder</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Posiciones</h2>
+        <small>Click en una provincia para seguirla</small>
+      </div>
+      <ol id="leaderboard" class="leaderboard"></ol>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
